@@ -52,7 +52,7 @@ export class DocumentNotesView extends ItemView {
         await this.refresh();
     }
 
-    private async createNewNote(
+    async createNewNote(
         selectedText?: string,
         selectionStart?: { line: number; ch: number },
         selectionEnd?: { line: number; ch: number }

@@ -87,7 +87,9 @@ export default class DocumentNotesPlugin extends Plugin {
         let leaf = workspace.getLeavesOfType(VIEW_TYPE_DOCUMENT_NOTES)[0];
 
         if (!leaf) {
-            leaf = workspace.getRightLeaf(false);
+            const rightLeaf = workspace.getRightLeaf(false);
+            if (!rightLeaf) return;
+            leaf = rightLeaf;
             await leaf.setViewState({
                 type: VIEW_TYPE_DOCUMENT_NOTES,
                 active: true,
